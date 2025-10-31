@@ -6,10 +6,11 @@ import click.dailyfeed.code.domain.activity.type.MemberActivityType;
 import click.dailyfeed.code.global.kafka.exception.KafkaMessageKeyCreationException;
 import click.dailyfeed.code.global.kafka.exception.KafkaNetworkErrorException;
 import click.dailyfeed.code.global.kafka.type.DateBasedTopicType;
-import click.dailyfeed.kafka.domain.activity.redis.MemberActivityEventDLQRedisService;
+import click.dailyfeed.code.global.redis.RedisKeyExistPredicate;
+import click.dailyfeed.code.global.web.excecption.DailyfeedWebTooManyRequestException;
+import click.dailyfeed.kafka.domain.activity.redis.KafkaMessageKeyMemberActivityRedisService;
 import click.dailyfeed.kafka.domain.kafka.service.KafkaHelper;
 import click.dailyfeed.kafka.domain.kafka.topic.DateBasedTopicResolver;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -22,8 +23,7 @@ import java.time.LocalDateTime;
 public class MemberActivityKafkaPublisher {
     private final KafkaHelper kafkaHelper;
     private final DateBasedTopicResolver dateBasedTopicResolver;
-    private final MemberActivityEventDLQRedisService memberActivityEventDLQRedisService;
-    private final ObjectMapper objectMapper;
+    private final KafkaMessageKeyMemberActivityRedisService kafkaMessageKeyMemberActivityRedisService;
 
     /// post
     public void publishPostReadEvent(Long memberId, Long postId){
@@ -38,6 +38,10 @@ public class MemberActivityKafkaPublisher {
 
         if (message.getKey() == null){
             throw new KafkaMessageKeyCreationException();
+        }
+
+        if (RedisKeyExistPredicate.EXIST.equals(kafkaMessageKeyMemberActivityRedisService.checkExist(message.getKey()))){
+            throw new DailyfeedWebTooManyRequestException();
         }
 
         try{
@@ -60,6 +64,10 @@ public class MemberActivityKafkaPublisher {
 
         if (message.getKey() == null){
             throw new KafkaMessageKeyCreationException();
+        }
+
+        if (RedisKeyExistPredicate.EXIST.equals(kafkaMessageKeyMemberActivityRedisService.checkExist(message.getKey()))){
+            throw new DailyfeedWebTooManyRequestException();
         }
 
         try{
@@ -85,6 +93,10 @@ public class MemberActivityKafkaPublisher {
             throw new KafkaMessageKeyCreationException();
         }
 
+        if (RedisKeyExistPredicate.EXIST.equals(kafkaMessageKeyMemberActivityRedisService.checkExist(message.getKey()))){
+            throw new DailyfeedWebTooManyRequestException();
+        }
+
         try{
             kafkaHelper.send(topicName, message.getKey(), message.getEvent());
         }
@@ -105,6 +117,10 @@ public class MemberActivityKafkaPublisher {
 
         if (message.getKey() == null){
             throw new KafkaMessageKeyCreationException();
+        }
+
+        if (RedisKeyExistPredicate.EXIST.equals(kafkaMessageKeyMemberActivityRedisService.checkExist(message.getKey()))){
+            throw new DailyfeedWebTooManyRequestException();
         }
 
         try{
@@ -130,6 +146,10 @@ public class MemberActivityKafkaPublisher {
             throw new KafkaMessageKeyCreationException();
         }
 
+        if (RedisKeyExistPredicate.EXIST.equals(kafkaMessageKeyMemberActivityRedisService.checkExist(message.getKey()))){
+            throw new DailyfeedWebTooManyRequestException();
+        }
+
         try{
             kafkaHelper.send(topicName, message.getKey(), message.getEvent());
         }
@@ -151,6 +171,10 @@ public class MemberActivityKafkaPublisher {
 
         if (message.getKey() == null){
             throw new KafkaMessageKeyCreationException();
+        }
+
+        if (RedisKeyExistPredicate.EXIST.equals(kafkaMessageKeyMemberActivityRedisService.checkExist(message.getKey()))){
+            throw new DailyfeedWebTooManyRequestException();
         }
 
         try{
