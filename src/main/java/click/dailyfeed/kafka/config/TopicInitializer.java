@@ -9,6 +9,7 @@ import org.apache.kafka.clients.admin.CreateTopicsResult;
 import org.apache.kafka.clients.admin.ListTopicsResult;
 import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.common.config.TopicConfig;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.kafka.config.TopicBuilder;
@@ -24,6 +25,7 @@ import java.util.Set;
 @Slf4j
 @RequiredArgsConstructor
 @Component
+@ConditionalOnBean(KafkaAdmin.class)
 public class TopicInitializer {
     private final KafkaAdmin kafkaAdmin;
     private static final int PARTITIONS = 6;
