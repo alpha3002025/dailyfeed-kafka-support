@@ -1,7 +1,6 @@
 package click.dailyfeed.kafka.config;
 
 import click.dailyfeed.code.global.kafka.type.DateBasedTopicType;
-import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.admin.AdminClient;
@@ -32,7 +31,7 @@ public class TopicInitializer {
     private static final int REPLICATION_FACTOR = 2;
 
 
-    @PostConstruct
+//    @PostConstruct
     public void initializeTopics() {
         createTodayTopicIfNotExists();
         createTomorrowTopicIfNotExists(); // 23시 이후 대비
