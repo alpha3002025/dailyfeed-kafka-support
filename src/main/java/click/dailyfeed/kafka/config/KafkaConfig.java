@@ -52,8 +52,11 @@ public class KafkaConfig {
 
         /// At Least Once 관련 설정
         props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false); // 수동 커밋
-//        props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
+
+        /// Offset 설정 (오프셋 정보 없을 경우 최신 메시지부터 읽어들이는 설정)
         props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "latest");
+//        props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
+        /// Isolation Level 설정 (트랜잭션 메시지 일경우 격리수준을 'READ_COMMITTED' 로 지정)
         props.put(ConsumerConfig.ISOLATION_LEVEL_CONFIG, "read_committed");
 
         /// 성능 및 안정성 설정
@@ -73,8 +76,9 @@ public class KafkaConfig {
         props.put(ConsumerConfig.CONNECTIONS_MAX_IDLE_MS_CONFIG, 540000); // 9분
         props.put(ConsumerConfig.METADATA_MAX_AGE_CONFIG, 300000); // 5분
 
-        /// Offset commit 안정성 설정
-        props.put(ConsumerConfig.AUTO_COMMIT_INTERVAL_MS_CONFIG, 5000); // auto commit 사용하지 않지만 내부적으로 참조됨
+        /// Offset commit 안정성 설정 ( ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false 로 지정했기에 비활성화)
+//        props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false); // 수동 커밋
+//        props.put(ConsumerConfig.AUTO_COMMIT_INTERVAL_MS_CONFIG, 5000); // auto commit 사용하지 않지만 내부적으로 참조됨
 
         /// 재시도 설정
         props.put(ConsumerConfig.REQUEST_TIMEOUT_MS_CONFIG, 60000);
